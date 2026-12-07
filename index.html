@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#680e22">
+  <meta name="description" content="Артём и Алина приглашают вас на свадьбу 8 июля 2027 года. Ждём вас в 19:00 в беседке ресторана FO’X.">
+  <title>Артём и Алина · 08.07.2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="photos/envelope.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="envelope.js" defer></script>
+  <script src="rsvp.js" defer></script>
+</head>
+<body>
+  <dialog class="invitation-intro" aria-label="Свадебное приглашение Артёма и Алины">
+    <div class="envelope">
+      <div class="envelope-letter" aria-hidden="true">Артём <i>и</i> Алина</div>
+      <div class="envelope-panel panel-left" aria-hidden="true"></div>
+      <div class="envelope-panel panel-right" aria-hidden="true"></div>
+      <div class="envelope-panel panel-bottom" aria-hidden="true"></div>
+      <div class="envelope-panel panel-top" aria-hidden="true"></div>
+      <button class="envelope-seal" type="button" aria-label="Открыть приглашение" autofocus><span class="seal-monogram" aria-hidden="true">АА</span></button>
+      <p class="envelope-hint">Нажмите на печать</p>
+    </div>
+  </dialog>
+
+  <div class="invitation-page" id="top">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Артём и Алина — к началу">АА</a>
+      <nav aria-label="Разделы приглашения">
+        <a href="#location">Место</a>
+        <a href="#details">Детали</a>
+        <a href="#rsvp">Анкета</a>
+      </nav>
+      <button class="music-toggle" type="button" aria-pressed="false" aria-label="Включить музыку">♫ <span>Включить музыку</span></button>
+    </header>
+
+    <audio class="invitation-audio" src="audio/vesna.mp3" preload="auto" loop></audio>
+    <p class="music-status" role="status" hidden></p>
+
+    <main>
+      <section class="cover" aria-labelledby="hero-title">
+        <h1 class="visually-hidden" id="hero-title" tabindex="-1">Артём и Алина. Приглашаем на свадьбу 8 июля 2027 года</h1>
+        <img src="photos/cover-july.jpg" alt="Свадебное приглашение. Артём и Алина. 08 июля 2027" width="720" height="1280" fetchpriority="high">
+      </section>
+
+      <section class="welcome section cream wave-bottom" aria-labelledby="welcome-title">
+        <div class="reveal">
+          <h2 id="welcome-title">Дорогие <i>гости</i></h2>
+          <p>Мы счастливы разделить с вами радость неповторимого для нас дня — дня нашей свадьбы!</p>
+          <p>Приглашаем присоединиться к нашему празднику и украсить его своим присутствием!</p>
+        </div>
+        <div class="calendar reveal" aria-label="Июль 2027 года, свадьба в четверг 8 июля">
+          <div class="calendar-heading"><span>Июль</span><span>2027</span></div>
+          <div class="calendar-grid" aria-hidden="true">
+            <span class="weekday">пн</span><span class="weekday">вт</span><span class="weekday">ср</span><span class="weekday">чт</span><span class="weekday">пт</span><span class="weekday">сб</span><span class="weekday">вс</span>
+            <span></span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span>
+            <span>5</span><span>6</span><span>7</span><span class="wedding-day">8</span><span>9</span><span>10</span><span>11</span>
+            <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+            <span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+            <span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="location section burgundy wave-bottom" id="location" aria-labelledby="location-title">
+        <div class="reveal">
+          <h2 id="location-title">Локация <i>торжества</i></h2>
+          <p>Уютный вечер будет проходить в беседке ресторана FO’X.</p>
+        </div>
+        <img class="venue-photo reveal" src="photos/venue.jpg" alt="Терраса ресторана FO’X и беседка для нашего праздника" width="1280" height="770" loading="lazy">
+      </section>
+
+      <section class="meeting section cream" aria-labelledby="meeting-title">
+        <div class="reveal">
+          <h2 id="meeting-title">Место <i>встречи</i></h2>
+          <time class="meeting-time" datetime="2027-07-08T19:00:00+03:00">19:00</time>
+          <address>Большая Филёвская, 22, стр. 16А</address>
+        </div>
+        <img class="meeting-map reveal" src="photos/meeting-map.jpg" alt="Схема прохода к ресторану FO’X от главного входа в парк" width="733" height="413" loading="lazy">
+        <div class="reveal">
+          <p>Мы будем ждать вас по данному адресу.</p>
+          <p class="meeting-note">Пожалуйста, постарайтесь не опаздывать — нам не терпится вас увидеть!</p>
+        </div>
+      </section>
+
+      <section class="couple-section" aria-label="Фотографии Артёма и Алины">
+        <div class="couple-photos">
+          <figure class="polaroid reveal"><img src="photos/couple-1.jpg" alt="Алина и Артём смотрят друг на друга на набережной" width="932" height="1280" loading="lazy"></figure>
+          <figure class="polaroid reveal"><img src="photos/couple-2.jpg" alt="Поцелуй Алины и Артёма у реки" width="960" height="1280" loading="lazy"></figure>
+          <figure class="polaroid reveal"><img src="photos/couple-3.jpg" alt="Алина и Артём вместе с букетом ромашек" width="980" height="1280" loading="lazy"></figure>
+        </div>
+      </section>
+
+      <section class="dress section cream wave-bottom" aria-labelledby="dress-title">
+        <div class="reveal">
+          <h2 id="dress-title">Дресс <i>код</i></h2>
+          <p class="dress-lead">Никаких правил — только комфорт!</p>
+          <p>Мы будем счастливы видеть вас в любом наряде. А настроение праздника вот в таких тонах.</p>
+        </div>
+        <img class="palette-photo reveal" src="photos/palette.jpg" alt="Палитра праздника — французский голубой и глубокий бордовый" width="720" height="1280" loading="lazy">
+      </section>
+
+      <section class="details section burgundy wave-bottom" id="details" aria-labelledby="details-title">
+        <div class="reveal">
+          <h2 id="details-title">Детали</h2>
+          <p>Мы очень любим цветы, но живые букеты, к сожалению, увядают слишком быстро. А нам хочется, чтобы память о вашем подарке оставалась надолго.</p>
+          <p>Поэтому будем счастливы, если вместо букета вы выберете:</p>
+          <ul class="gift-list">
+            <li>книгу для нашей семейной библиотеки (с вашим пожеланием на форзаце — это особенно ценно),</li>
+            <li>или цветок в горшке, который мы посадим и будем вспоминать вас.</li>
+          </ul>
+        </div>
+        <img class="gift-sticker reveal" src="photos/details.jpg" alt="Книги, голубые и бордовые цветы в палитре нашего праздника" width="1024" height="862" loading="lazy">
+      </section>
+
+      <section class="rsvp section cream" id="rsvp" aria-labelledby="rsvp-title">
+        <h2 id="rsvp-title" class="reveal">Анкета <i>гостя</i></h2>
+        <form class="rsvp-form" action="https://svadebnaya-otkrytka-vmeste-26.lavishfruit2.chatgpt.site/api/rsvp" method="post">
+          <div class="rsvp-names">
+            <label>Имя <input name="firstName" autocomplete="given-name" maxlength="80" required></label>
+            <label>Фамилия <input name="lastName" autocomplete="family-name" maxlength="80" required></label>
+          </div>
+          <label class="rsvp-drinks">Что будете пить?
+            <input name="drinkText" placeholder="Например : белое вино, лимонад" maxlength="200" required>
+          </label>
+          <fieldset>
+            <legend>Есть ли у вас пищевая аллергия?</legend>
+            <div class="rsvp-options">
+              <label><input type="radio" name="allergy" value="yes" required> Да</label>
+              <label><input type="radio" name="allergy" value="no" required> Нет</label>
+            </div>
+            <label class="rsvp-allergy-details">На что у вас аллергия?
+              <input name="allergyDetails" placeholder="Например, арахис или молоко" maxlength="300">
+            </label>
+          </fieldset>
+          <button class="button rsvp-submit" type="submit">Отправить ответ</button>
+          <p class="rsvp-status" role="status" tabindex="-1"></p>
+        </form>
+      </section>
+      <section class="closing section" aria-labelledby="closing-title">
+        <div class="reveal">
+          <h2 id="closing-title">До встречи <i>на празднике</i></h2>
+          <p>Артём и Алина</p>
+          <time datetime="2027-07-08">08 · 07 · 2027</time>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><a href="#top">К началу приглашения</a></footer>
+  </div>
+</body>
+</html>
