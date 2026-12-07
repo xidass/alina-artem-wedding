@@ -11,7 +11,7 @@ await writeFile(
   new URL("index.html", output),
   html.replace(
     'action="/api/rsvp"',
-    'action="https://svadebnaya-otkrytka-vmeste-26.lavishfruit2.chatgpt.site/api/rsvp"',
+    'action="https://script.google.com/macros/s/AKfycby4aMUzZ8aDrjv5jiBeweIY9ZPBhSO_GwbIQq-GE4uoh-nWtI_-VOkf-RQlPcerCgh7/exec"',
   ),
 );
 await writeFile(new URL(".nojekyll", output), "");

@@ -36,12 +36,15 @@ guestForm.addEventListener("submit", async (event) => {
 
   submitAnswer.disabled = true;
   answerStatus.textContent = "Отправляем ответ…";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30000);
   try {
     if (submissionId) fields.set("submissionId", submissionId);
     const response = await fetch(guestForm.action, {
       method: "POST",
       headers: { Accept: "application/json" },
       body: new URLSearchParams(fields),
+      signal: controller.signal,
     });
     const result = await response.json();
     if (!response.ok || !result.ok) {
@@ -54,8 +57,9 @@ guestForm.addEventListener("submit", async (event) => {
     answerStatus.textContent = "Спасибо! Артём и Алина получили ваш ответ.";
     answerStatus.focus({ preventScroll: true });
   } catch {
-    answerStatus.textContent = "Не удалось отправить ответ. Проверьте подключение и попробуйте ещё раз.";
+    answerStatus.textContent = "Сервер анкеты не ответил. Ваши данные остались в форме — попробуйте отправить ещё раз.";
   } finally {
+    clearTimeout(timeout);
     if (submitAnswer.textContent !== "Ответ отправлен") submitAnswer.disabled = false;
   }
 });
