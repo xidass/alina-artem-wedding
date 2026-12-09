@@ -54,7 +54,7 @@ guestForm.addEventListener("submit", async (event) => {
     guestForm.reset();
     updateAllergyField();
     submitAnswer.textContent = "Ответ отправлен";
-    answerStatus.textContent = "Спасибо! Артём и Алина получили ваш ответ.";
+    answerStatus.textContent = "Спасибо! Артем и Алина получили ваш ответ.";
     answerStatus.focus({ preventScroll: true });
   } catch {
     answerStatus.textContent = "Сервер анкеты не ответил. Ваши данные остались в форме — попробуйте отправить ещё раз.";
